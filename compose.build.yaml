@@ -1,0 +1,11 @@
+x-build: &build
+  context: .
+  dockerfile: deploy/Dockerfile
+
+services:
+  portal:
+    build: *build
+  queue:
+    build: *build
+  scheduler:
+    build: *build

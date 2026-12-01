@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+deploy/.env
+deploy/worker-credentials
+deploy/*.key
+.git
+auth.json
+composer.local.*
+vendor
+node_modules
+storage
+bootstrap/cache/*.php
+database/*.sqlite*
+public/build
+public/js/sync-policy-editor.js
+tests
