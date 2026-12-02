@@ -71,34 +71,86 @@ included. Never mount the host Docker socket into the portal.
 
 ## Devcontainer preview
 
-Clone `aeris` and `aeris-foundations` as sibling directories, then open `aeris`
-in VS Code and choose **Dev Containers: Reopen in Container**. The first setup
-installs dependencies using a symlinked Composer path repository, creates an
-isolated SQLite database and application key, runs migrations, and publishes
-the package's assets. Later starts launch the portal automatically on forwarded
-port 8000. Open `http://localhost:8000/management` and create an account in the
-container terminal with:
+Clone all three repositories on a macOS or Linux host with Go and Docker
+installed. Copy `.devcontainer/.env.example` to `.devcontainer/.env` and set
+the absolute paths to the Foundations and worker checkouts there. Use literal,
+unquoted paths without shell variables or inline comments. This gitignored file
+also holds the devcontainer's Laravel settings and application key. Open the
+Aeris checkout in VS Code and choose **Dev Containers: Reopen in Container**;
+that workspace supplies the Aeris path.
+
+If upgrading from the old root `.env.devcontainer`, copy its settings,
+especially `APP_KEY`, into `.devcontainer/.env` without duplicating keys.
+After verifying them, remove the old file. Setup refuses to proceed while it
+exists, preventing an accidental key change that would make encrypted data
+unreadable.
+
+Docker Compose gives already-exported environment variables precedence over
+the `.env` values. If you previously exported `AERIS_FOUNDATIONS_PATH`,
+`AERIS_WORKER_PATH` or `AERIS_DEV_WORKER_PORT`, unset them before launching
+VS Code to use the file's values.
+
+The Compose-based devcontainer uses new named volumes compared with the
+previous single-container configuration. Existing volumes are not deleted,
+but their database and other contents are not automatically migrated.
+
+The first setup installs dependencies using a symlinked Foundations Composer
+path repository, creates an isolated SQLite database and application key, runs
+migrations, publishes the package's assets, and registers a **Local Development
+Worker**. Later starts launch the portal automatically on forwarded port 8000.
+Open `http://localhost:8000/management` and create an account in the container
+terminal with:
 
 ```sh
 php artisan aeris:portal-user
 ```
 
-Edits to either checkout, including Foundations views, are reflected in the
-preview. After changing or rebuilding Foundations' published browser assets,
+Start the development worker separately in a **host terminal**, with Docker
+Desktop or Docker Engine running:
+
+```sh
+cd /path/to/aeris
+sh .devcontainer/worker.sh
+```
+
+It runs directly from `AERIS_WORKER_PATH` and uses the checkout's Compose
+templates; stop it with Ctrl-C and restart it after changing Go code. The
+development connection is selected by default when creating a local site. It
+does not replace or restart an installed worker. Its API listens on port 18082
+on all host interfaces so the container can reach it, and requires a private
+client certificate and token. Keep the generated credentials private and use
+this only on a trusted development machine. The development certificates
+expire after 90 days; replacing them for an existing connection is not yet
+automated. To choose another port, set `AERIS_DEV_WORKER_PORT` in
+`.devcontainer/.env` **before initial setup**. Registration refuses to
+overwrite an existing connection with different credentials or URL.
+
+The generated credentials and development site files live in the ignored
+`aeris/.devcontainer/local/` directory; Docker keeps site databases in its
+own volumes. These are separate from an installed worker's `~/.aeris` data and
+are not removed when the devcontainer is rebuilt. Do not delete the directory
+or Docker volumes unless you intend to lose the development data. If setup is
+interrupted during credential generation, inspect the incomplete credentials
+before recovering them; the scripts will not silently replace them.
+
+Edits to the portal and Foundations, including Foundations views, are reflected
+in the preview. The worker checkout is also mounted at
+`/workspaces/aeris-worker` for editing. After changing or rebuilding Foundations' published browser assets,
 run `php artisan vendor:publish --tag=aeris-assets --force` in the container.
 After changing Composer requirements, run
 `COMPOSER=composer.devcontainer.json composer update` in the container.
 
 The devcontainer image includes Go for building worker bundles. Rebuild the
-devcontainer after changing its Dockerfile. The devcontainer uses its own ignored `.env.devcontainer`, Composer manifest
-and lock, plus Docker volumes for dependencies, storage, cache and published
+devcontainer after changing its Dockerfile. The devcontainer uses its own
+ignored `.devcontainer/.env`, Composer manifest and lock, plus Docker volumes
+for dependencies, storage, cache and published
 assets. It does not use or change your regular `.env`, vendor directory or
 database. The preview is local-only, uses HTTP and disables management MFA;
-it is not a production deployment. No worker is configured automatically. Run
+it is not a production deployment. Run
 `php artisan queue:work` for provisioning jobs and, in a separate terminal,
 `php artisan queue:work database --queue=worker-bundles --timeout=900 --tries=1`
 for worker builds. Existing devcontainers must set `DB_QUEUE_RETRY_AFTER=1200`
-in their `.env.devcontainer`; the retry interval must exceed the build timeout.
+in `.devcontainer/.env`; the retry interval must exceed the build timeout.
 
 ## Extend the portal
 

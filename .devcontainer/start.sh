@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 
+cd /workspaces/aeris
+if [ -f storage/.devcontainer-ready ]; then
+    php .devcontainer/register-worker.php
+fi
+
 attempt=0
 while [ "$attempt" -lt 30 ]; do
     if curl --fail --silent http://127.0.0.1:8000/up >/dev/null; then

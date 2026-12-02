@@ -1,0 +1,27 @@
+services:
+  portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      APP_ENV: devcontainer
+      AERIS_LOCAL_DEFAULT_WORKER: Local Development Worker
+      AERIS_ALLOW_LOCAL_SITE_LINKS: "true"
+      AERIS_DEV_WORKER_PORT: ${AERIS_DEV_WORKER_PORT:-18082}
+      XDEBUG_MODE: "off"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - type: bind
+        source: ..
+        target: /workspaces/aeris
+      - type: bind
+        source: ${AERIS_FOUNDATIONS_PATH:?Set AERIS_FOUNDATIONS_PATH in .devcontainer/.env}
+        target: /workspaces/aeris-foundations
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${AERIS_WORKER_PATH:?Set AERIS_WORKER_PATH in .devcontainer/.env}
+        target: /workspaces/aeris-worker
+        bind:
+          create_host_path: false

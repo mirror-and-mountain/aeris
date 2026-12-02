@@ -19,6 +19,10 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $exceptions->dontFlash(['token', 'write_token', 'private_key', 'connector_token']);
     })->create();
 
+if (getenv('APP_ENV') === 'devcontainer') {
+    $app->useEnvironmentPath($app->basePath('.devcontainer'));
+}
+
 if ($storagePath = env('AERIS_STORAGE_PATH')) {
     $app->useStoragePath($storagePath);
 }

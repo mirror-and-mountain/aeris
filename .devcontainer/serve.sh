@@ -2,7 +2,7 @@
 set -eu
 
 cd /workspaces/aeris
-while [ ! -f storage/.devcontainer-ready ] || [ ! -f vendor/autoload.php ] || [ ! -f .env.devcontainer ]; do
+while [ ! -f storage/.devcontainer-ready ] || [ ! -f vendor/autoload.php ] || [ ! -f .devcontainer/.env ]; do
     sleep 1
 done
 

@@ -4,6 +4,7 @@
 .env.backup
 .env.production
 .env.devcontainer
+/.devcontainer/local/
 /composer.devcontainer.json
 /composer.devcontainer.lock
 .phpactor.json
