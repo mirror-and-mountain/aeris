@@ -3,6 +3,9 @@
 .env
 .env.backup
 .env.production
+.env.devcontainer
+/composer.devcontainer.json
+/composer.devcontainer.lock
 .phpactor.json
 .phpunit.result.cache
 /.codex

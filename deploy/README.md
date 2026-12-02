@@ -3,6 +3,8 @@
 `Dockerfile` builds the single Aeris application image. The root Compose files
 define shared infrastructure plus local/hosting flag overrides. Include
 `compose.build.yaml` when building a customized application.
+The image includes Git and Go to build worker bundles from published worker
+source tags; it needs outbound access to GitHub and Go module dependencies.
 
 `entrypoint.sh` checks the application key and prepares persistent storage.
 Migrations are an explicit deployment step, not run concurrently by every

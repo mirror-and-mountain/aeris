@@ -1,0 +1,30 @@
+{
+    "name": "Aeris",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "overrideCommand": false,
+    "workspaceFolder": "/workspaces/aeris",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/aeris,type=bind",
+    "mounts": [
+        "source=${localWorkspaceFolder}/../aeris-foundations,target=/workspaces/aeris-foundations,type=bind",
+        "source=aeris-vendor-${devcontainerId},target=/workspaces/aeris/vendor,type=volume",
+        "source=aeris-storage-${devcontainerId},target=/workspaces/aeris/storage,type=volume",
+        "source=aeris-cache-${devcontainerId},target=/workspaces/aeris/bootstrap/cache,type=volume",
+        "source=aeris-assets-${devcontainerId},target=/workspaces/aeris/public/vendor,type=volume"
+    ],
+    "containerEnv": {
+        "APP_ENV": "devcontainer",
+        "XDEBUG_MODE": "off"
+    },
+    "remoteUser": "vscode",
+    "forwardPorts": [8000],
+    "portsAttributes": {
+        "8000": {
+            "label": "Aeris portal",
+            "onAutoForward": "notify"
+        }
+    },
+    "postCreateCommand": "sh .devcontainer/setup.sh",
+    "postStartCommand": "sh .devcontainer/start.sh"
+}

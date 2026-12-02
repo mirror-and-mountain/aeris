@@ -17,8 +17,8 @@ points and its ServerSideUp FPM-Apache deployment image.
   ```
 
 The initial repositories/packages/image must be published before these download
-commands are usable. The worker is independently installed from
-`mirror-and-mountain/aeris-worker`.
+commands are usable. The portal builds worker bundles from a published version
+tag of `mirror-and-mountain/aeris-worker`.
 
 ## Configure and run
 
@@ -56,10 +56,49 @@ application should commit its resolved Composer lock file for reproducible
 builds. Private Composer repositories may use the Dockerfile's BuildKit
 `composer_auth` secret; never copy Composer credentials into the build context.
 
-See the installation-kit README for worker pairing, backups, upgrades and
+From **Workers**, create a bundle for the target host and install it there.
+Bundle creation runs in a dedicated queue service and downloads and builds the
+selected worker version, so that container needs outbound access to GitHub and
+Go module dependencies. The worker
+API address must be reachable from the portal, including when both run on the
+same host. Bundles contain private worker credentials: transfer them securely
+and remove downloaded copies after installation.
+
+See the installation-kit README for worker installation, backups, upgrades and
 tunnel examples. Database and storage use separate persistent named volumes;
 the application uses only **one** database. Queue and scheduler services are
 included. Never mount the host Docker socket into the portal.
+
+## Devcontainer preview
+
+Clone `aeris` and `aeris-foundations` as sibling directories, then open `aeris`
+in VS Code and choose **Dev Containers: Reopen in Container**. The first setup
+installs dependencies using a symlinked Composer path repository, creates an
+isolated SQLite database and application key, runs migrations, and publishes
+the package's assets. Later starts launch the portal automatically on forwarded
+port 8000. Open `http://localhost:8000/management` and create an account in the
+container terminal with:
+
+```sh
+php artisan aeris:portal-user
+```
+
+Edits to either checkout, including Foundations views, are reflected in the
+preview. After changing or rebuilding Foundations' published browser assets,
+run `php artisan vendor:publish --tag=aeris-assets --force` in the container.
+After changing Composer requirements, run
+`COMPOSER=composer.devcontainer.json composer update` in the container.
+
+The devcontainer image includes Go for building worker bundles. Rebuild the
+devcontainer after changing its Dockerfile. The devcontainer uses its own ignored `.env.devcontainer`, Composer manifest
+and lock, plus Docker volumes for dependencies, storage, cache and published
+assets. It does not use or change your regular `.env`, vendor directory or
+database. The preview is local-only, uses HTTP and disables management MFA;
+it is not a production deployment. No worker is configured automatically. Run
+`php artisan queue:work` for provisioning jobs and, in a separate terminal,
+`php artisan queue:work database --queue=worker-bundles --timeout=900 --tries=1`
+for worker builds. Existing devcontainers must set `DB_QUEUE_RETRY_AFTER=1200`
+in their `.env.devcontainer`; the retry interval must exceed the build timeout.
 
 ## Extend the portal
 

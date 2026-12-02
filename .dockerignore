@@ -7,6 +7,8 @@ deploy/*.key
 .git
 auth.json
 composer.local.*
+composer.devcontainer.*
+.devcontainer
 vendor
 node_modules
 storage
