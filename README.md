@@ -69,6 +69,12 @@ tunnel examples. Database and storage use separate persistent named volumes;
 the application uses only **one** database. Queue and scheduler services are
 included. Never mount the host Docker socket into the portal.
 
+The full `docker compose ... up -d` command starts the queue, bundle builder and
+scheduler automatically. Starting only the portal container does not: those
+services must also stay running for backups, site tasks and background checks.
+Keep `DB_QUEUE_RETRY_AFTER=1200`; it must exceed the backup job's 1050-second
+timeout. Check the services with `docker compose ... ps`.
+
 ## Devcontainer preview
 
 Clone all three repositories on a macOS or Linux host with Go and Docker
@@ -145,12 +151,26 @@ devcontainer after changing its Dockerfile. The devcontainer uses its own
 ignored `.devcontainer/.env`, Composer manifest and lock, plus Docker volumes
 for dependencies, storage, cache and published
 assets. It does not use or change your regular `.env`, vendor directory or
-database. The preview is local-only, uses HTTP and disables management MFA;
-it is not a production deployment. Run
-`php artisan queue:work` for provisioning jobs and, in a separate terminal,
+database. The project itself is bind-mounted, but `/workspaces/aeris/storage`
+uses a separate Docker volume. Backups under `storage/app/private/site-backups`
+are therefore visible inside the container, not in the host checkout.
+The preview is local-only, uses HTTP and disables management MFA;
+it is not a production deployment. **Required after each devcontainer start:**
+run the following in a devcontainer terminal and leave it running:
+
+```sh
+php artisan queue:work
+```
+
+This handles site tasks and backups. In a separate terminal, run
 `php artisan queue:work database --queue=worker-bundles --timeout=900 --tries=1`
-for worker builds. Existing devcontainers must set `DB_QUEUE_RETRY_AFTER=1200`
-in `.devcontainer/.env`; the retry interval must exceed the build timeout.
+for worker builds. SQLite supports the database queue; a separate MariaDB server
+is not required for local backups. Existing devcontainers must set
+`DB_QUEUE_RETRY_AFTER=1200` in `.devcontainer/.env`; the retry interval must
+exceed the 1050-second backup job timeout. Restart any running queue workers
+and restart the devcontainer after changing this setting so the preview server
+also picks it up. If Laravel's configuration is cached, run
+`php artisan config:clear` in the container.
 
 ## Extend the portal
 

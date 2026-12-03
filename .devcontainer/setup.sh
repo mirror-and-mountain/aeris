@@ -51,3 +51,5 @@ php .devcontainer/register-worker.php
 touch storage/.devcontainer-ready
 
 echo "Aeris is ready. Create a portal account with: php artisan aeris:portal-user"
+echo "Required: run php artisan queue:work in a devcontainer terminal and leave it running for site tasks and backups."
+echo "For worker bundles, run php artisan queue:work database --queue=worker-bundles --timeout=900 --tries=1 in another terminal."
