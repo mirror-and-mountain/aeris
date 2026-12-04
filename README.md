@@ -104,6 +104,8 @@ The first setup installs dependencies using a symlinked Foundations Composer
 path repository, creates an isolated SQLite database and application key, runs
 migrations, publishes the package's assets, and registers a **Local Development
 Worker**. Later starts launch the portal automatically on forwarded port 8000.
+The portal's startup script also supervises the Laravel scheduler so worker and
+environment checks are dispatched without a separate scheduler terminal.
 Open `http://localhost:8000/management` and create an account in the container
 terminal with:
 
@@ -121,7 +123,13 @@ sh .devcontainer/worker.sh
 
 It runs directly from `AERIS_WORKER_PATH` and uses the checkout's Compose
 templates; stop it with Ctrl-C and restart it after changing Go code. The
-development connection is selected by default when creating a local site. It
+`aeris run` and `aeris stop` commands control an installed worker service, not
+this foreground development process. Environment lifecycle commands remain
+`aeris site start <slug>` and `aeris site stop <slug>`; they require the
+development API URL, token file and portal client certificate/key in the calling
+terminal, independently of the environment set inside the worker script.
+Starting the worker does not start stopped site containers. The development
+connection is selected by default when creating a local site. It
 does not replace or restart an installed worker. Its API listens on port 18082
 on all host interfaces so the container can reach it, and requires a private
 client certificate and token. Keep the generated credentials private and use
@@ -130,6 +138,24 @@ expire after 90 days; replacing them for an existing connection is not yet
 automated. To choose another port, set `AERIS_DEV_WORKER_PORT` in
 `.devcontainer/.env` **before initial setup**. Registration refuses to
 overwrite an existing connection with different credentials or URL.
+
+The launcher also starts a separate, loopback-only browser theme editor gateway
+and enables public site URL support so a configured Cloudflare tunnel can serve
+vanity and custom domains. This does not publish sites by itself: Cloudflare
+must still be connected and its Domains & Tunnels service enabled in the portal.
+To explicitly disable this development capability, launch with
+`AERIS_EXPERIMENTAL_PUBLIC_SITE_URLS=false sh .devcontainer/worker.sh`.
+Standalone/installed workers still require that feature flag to be enabled
+explicitly.
+
+The browser theme editor gateway is available
+at `http://localhost:18083`. Choose **Edit theme** on a running development
+environment to open its browser editor or set up desktop VS Code. The first
+launch builds the editor image and may take several minutes. Set
+`AERIS_DEV_EDITOR_PORT` in `.devcontainer/.env` to use another local port.
+Keep this gateway separate from the authenticated worker API; remote access
+requires an explicitly configured HTTPS editor URL and reverse proxy.
+Close theme editing in the portal before backups, syncs or other site operations.
 
 The generated credentials and development site files live in the ignored
 `aeris/.devcontainer/local/` directory; Docker keeps site databases in its
@@ -190,12 +216,39 @@ ship that local override/lock in a public release or image.
 
 ## Image releases
 
-The tag-triggered GitHub Actions workflow builds amd64/arm64 images from this
-application and publishes to `ghcr.io/mirror-and-mountain/aeris`. Publish
-Foundations first so Composer can resolve it. Set the GHCR package's visibility
-to public for unauthenticated operator installation. Private Composer dependencies
-can use the repository's `COMPOSER_AUTH` Actions secret via a BuildKit secret.
-No registry publication occurs merely by scaffolding these files.
+The image-publishing workflow is included in Composer-created projects. Push
+your application, including `.github/workflows/image.yaml` and the resolved
+`composer.lock`, to your own GitHub repository with Actions enabled. The workflow
+builds amd64/arm64 images and publishes to `ghcr.io/<owner>/<repository>` using
+the current GitHub repository, not the upstream starter's image. Image names
+are normalized to lowercase by Docker's metadata action.
+
+Push a version tag to publish a release:
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+For example, `your-org/your-portal` publishes
+`ghcr.io/your-org/your-portal:1.0.0`. In the separate Docker installation kit,
+select that image during `./setup.sh` or set it in `.env`:
+
+```dotenv
+AERIS_IMAGE=ghcr.io/your-org/your-portal:1.0.0
+```
+
+Publishing uses the repository's automatic `GITHUB_TOKEN` with `packages: write`;
+repository/organization policies must permit it. New GHCR packages are private
+by default: make the package public for unauthenticated installation, or run
+`docker login ghcr.io` on the deployment host with an account/token authorized
+to pull it (`read:packages` for a classic personal access token).
+
+Publish Foundations first so Composer can resolve it. Private Composer
+dependencies can use the repository's `COMPOSER_AUTH` Actions secret via a
+BuildKit secret. Creating a Composer project does not publish an image;
+pushing a `v*` tag triggers publication. Manual workflow runs also publish
+commit-SHA image tags.
 
 The Docker installation kit contains no Dockerfile/application code. Refresh
 its shared templates after changing infrastructure:
