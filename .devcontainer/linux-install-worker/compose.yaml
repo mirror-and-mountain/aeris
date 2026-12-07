@@ -1,0 +1,28 @@
+services:
+  linux-install-worker:
+    build:
+      context: .
+    privileged: true
+    cgroup: private
+    cpus: ${AERIS_INSTALL_WORKER_CPUS:-4}
+    mem_limit: ${AERIS_INSTALL_WORKER_MEMORY:-6g}
+    environment:
+      AERIS_HOST_CPU_MILLIS: ${AERIS_INSTALL_WORKER_BUDGET_CPU_MILLIS:-3000}
+      AERIS_HOST_MEMORY_MB: ${AERIS_INSTALL_WORKER_BUDGET_MEMORY_MB:-5120}
+      AERIS_SIZE_PRESETS: recommended
+    stop_grace_period: 60s
+    tmpfs:
+      - /run
+      - /run/lock
+      - /tmp
+    volumes:
+      - docker-data:/var/lib/docker
+      - containerd-data:/var/lib/containerd
+    networks:
+      default:
+        aliases:
+          - linux-install-worker
+
+volumes:
+  docker-data:
+  containerd-data:

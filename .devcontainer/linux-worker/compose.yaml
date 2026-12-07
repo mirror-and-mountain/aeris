@@ -1,0 +1,43 @@
+services:
+  linux-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        worker: ${AERIS_WORKER_PATH:?Set AERIS_WORKER_PATH}
+    privileged: true
+    init: true
+    cpus: ${AERIS_LINUX_WORKER_CPUS:-4}
+    mem_limit: ${AERIS_LINUX_WORKER_MEMORY:-6g}
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+      HOME: /var/lib/aeris/home
+      AERIS_DATA_DIR: /var/lib/aeris/worker
+      AERIS_COMPOSE_DIR: /opt/aeris/wordpress
+      AERIS_CONTAINER_ENGINE: docker
+      AERIS_HOST_CPU_MILLIS: ${AERIS_LINUX_WORKER_BUDGET_CPU_MILLIS:-3000}
+      AERIS_HOST_MEMORY_MB: ${AERIS_LINUX_WORKER_BUDGET_MEMORY_MB:-5120}
+      AERIS_SIZE_PRESETS: recommended
+      AERIS_API_TOKEN_FILE: /var/lib/aeris/credentials/token
+      AERIS_TLS_CERT: /var/lib/aeris/credentials/worker.crt
+      AERIS_TLS_KEY: /var/lib/aeris/credentials/worker.key
+      AERIS_TLS_CLIENT_CA: /var/lib/aeris/credentials/ca.crt
+      AERIS_EDITOR_LISTEN: "off"
+      AERIS_EXPERIMENTAL_PUBLIC_SITE_URLS: "true"
+    volumes:
+      - docker-data:/var/lib/docker
+      - worker-data:/var/lib/aeris
+      - type: bind
+        source: ${AERIS_LINUX_CREDENTIALS:?Set AERIS_LINUX_CREDENTIALS}
+        target: /run/aeris-seed
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      default:
+        aliases:
+          - linux-worker
+
+volumes:
+  docker-data:
+  worker-data:
