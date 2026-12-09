@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "33c616390c4186009878dc0d2cd3a580",
+    "content-hash": "9dbec62b8a9d5a9aacbf54b3465d9ba9",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -2576,16 +2576,16 @@
         },
         {
             "name": "mirror-and-mountain/aeris-foundations",
-            "version": "v1.0.0-beta.2",
+            "version": "v1.0.0-beta.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mirror-and-mountain/aeris-foundations.git",
-                "reference": "585e4adc9e43a44d16f6e8c1e433ff6aafe3f69b"
+                "reference": "f8d465013d1d2dcbb1f2f8839b5554395e27a6bf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mirror-and-mountain/aeris-foundations/zipball/585e4adc9e43a44d16f6e8c1e433ff6aafe3f69b",
-                "reference": "585e4adc9e43a44d16f6e8c1e433ff6aafe3f69b",
+                "url": "https://api.github.com/repos/mirror-and-mountain/aeris-foundations/zipball/f8d465013d1d2dcbb1f2f8839b5554395e27a6bf",
+                "reference": "f8d465013d1d2dcbb1f2f8839b5554395e27a6bf",
                 "shasum": ""
             },
             "require": {
@@ -2623,10 +2623,10 @@
             "description": "Extensible Laravel foundations for the Aeris site management portal.",
             "support": {
                 "issues": "https://github.com/mirror-and-mountain/aeris-foundations/issues",
-                "source": "https://github.com/mirror-and-mountain/aeris-foundations/tree/v1.0.0-beta.2"
+                "source": "https://github.com/mirror-and-mountain/aeris-foundations/tree/v1.0.0-beta.3"
             },
-            "time": "2026-12-09T10:34:50+00:00",
-            "published-time": "2026-12-09T10:35:09+00:00"
+            "time": "2026-12-09T11:18:09+00:00",
+            "published-time": "2026-12-09T11:18:21+00:00"
         },
         {
             "name": "monolog/monolog",

@@ -27,7 +27,7 @@ php -r '
     $manifest["repositories"] = array_merge([[
         "type" => "path",
         "url" => "../aeris-foundations",
-        "options" => ["symlink" => true, "versions" => ["mirror-and-mountain/aeris-foundations" => "1.0.0-beta.2"]],
+        "options" => ["symlink" => true, "versions" => ["mirror-and-mountain/aeris-foundations" => "1.0.0-beta.3"]],
     ]], $manifest["repositories"] ?? []);
     file_put_contents("composer.devcontainer.json", json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR).PHP_EOL);
 '
