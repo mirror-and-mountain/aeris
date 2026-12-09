@@ -6,7 +6,7 @@
     "require": {
         "php": "^8.4",
         "laravel/framework": "^13.17",
-        "mirror-and-mountain/aeris-foundations": "v1.0.0-beta.3"
+        "mirror-and-mountain/aeris-foundations": "v1.0.0-beta.5"
     },
     "require-dev": {
         "laravel/pint": "^1.27"
