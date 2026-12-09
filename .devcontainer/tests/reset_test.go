@@ -90,6 +90,9 @@ func TestResetRequiresConfirmationAndPreflight(t *testing.T) {
 		{"shared storage", []string{"--yes"}, "RESET_TEST_SHARED=1"},
 		{"portal preflight", []string{"--yes"}, "RESET_TEST_FAIL_PREFLIGHT=1"},
 		{"worker preflight", []string{"--yes"}, "RESET_TEST_FAIL_CHECK=1"},
+		{"force shared storage", []string{"--force"}, "RESET_TEST_SHARED=1"},
+		{"force portal preflight", []string{"--force"}, "RESET_TEST_FAIL_PREFLIGHT=1"},
+		{"force worker preflight", []string{"--force"}, "RESET_TEST_FAIL_CHECK=1"},
 	} {
 		t.Run(spec.name, func(t *testing.T) {
 			_ = os.Remove(log)
@@ -109,6 +112,29 @@ func TestResetRequiresConfirmationAndPreflight(t *testing.T) {
 				t.Fatalf("preflight removed credentials: %v", err)
 			}
 		})
+	}
+}
+
+func TestForceResetPassesForceToBothWorkerSteps(t *testing.T) {
+	_, config, log, env := setupReset(t)
+	cmd := exec.Command("sh", filepath.Join(config, "reset.sh"), "--force")
+	cmd.Env = env
+	if output, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("force reset failed: %v\n%s", err, output)
+	}
+	calls, err := os.ReadFile(log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var workerCalls []string
+	for _, line := range strings.Split(string(calls), "\n") {
+		if strings.HasPrefix(line, "go run ./cmd/aeris-dev-reset ") {
+			workerCalls = append(workerCalls, line)
+		}
+	}
+	if len(workerCalls) != 2 || !strings.Contains(workerCalls[0], "--check --force") ||
+		!strings.HasSuffix(workerCalls[1], " --force") || strings.Contains(workerCalls[1], "--check") {
+		t.Fatalf("force was not passed to both worker steps: %s", calls)
 	}
 }
 

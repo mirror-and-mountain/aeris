@@ -56,6 +56,14 @@ install the locally built bundle using `.devcontainer/linux-install-worker.sh co
 Restart or reset these fixtures only when needed: reset removes their worker
 and nested Docker data.
 
+For a full local reset, run `./.devcontainer/reset.sh --yes` on the host. It
+permanently removes portal storage and local worker sites and requires portal
+Cloudflare resources and managed ingress to be cleaned up first. If only stale
+native connector state remains, `./.devcontainer/reset.sh --force` also removes
+that local state. First verify its remote tunnel and any orphaned connector have
+been removed: force does not inspect or delete them. The portal, worker lock,
+site ownership and managed-ingress checks still apply.
+
 The native development worker defaults to a 5000-millicore, 5632-MiB site
 budget. The source-built Linux and installation-test workers default to
 3000 millicores and 5120 MiB each. These are separate admission budgets, not

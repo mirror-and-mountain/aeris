@@ -2,10 +2,17 @@
 set -eu
 umask 077
 
-if [ "$#" -ne 1 ] || [ "$1" != "--yes" ]; then
+if [ "$#" -ne 1 ] || { [ "$1" != "--yes" ] && [ "$1" != "--force" ]; }; then
     echo "Reset permanently removes this devcontainer's portal storage, native worker sites and both Linux worker profiles." >&2
-    echo "Use: sh .devcontainer/reset.sh --yes" >&2
+    echo "Use: sh .devcontainer/reset.sh --yes | --force" >&2
     exit 2
+fi
+
+if [ "$1" = "--force" ]; then
+    echo "Force reset removes retained local Cloudflare connector state; verify its remote tunnel and any orphaned connector are already removed."
+    set -- --force
+else
+    set --
 fi
 
 portal=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
@@ -43,14 +50,14 @@ for container in $(docker ps -aq --no-trunc --filter "volume=$storage"); do
 done
 docker exec "$id" php /workspaces/aeris/.devcontainer/check-full-reset.php
 if [ -e "$state/data" ]; then
-    (cd "$worker" && go run ./cmd/aeris-dev-reset --data-dir "$state/data" --compose-dir "$worker/deploy/wordpress" --check)
+    (cd "$worker" && go run ./cmd/aeris-dev-reset --data-dir "$state/data" --compose-dir "$worker/deploy/wordpress" --check "$@")
 fi
 
 echo "Stopping this portal devcontainer."
 docker stop "$id" >/dev/null
 
 if [ -e "$state/data" ]; then
-    (cd "$worker" && go run ./cmd/aeris-dev-reset --data-dir "$state/data" --compose-dir "$worker/deploy/wordpress")
+    (cd "$worker" && go run ./cmd/aeris-dev-reset --data-dir "$state/data" --compose-dir "$worker/deploy/wordpress" "$@")
 fi
 
 hash=$(printf '%s' "$portal" | shasum -a 256 | cut -c 1-12)
