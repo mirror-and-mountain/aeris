@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1ab39566b4dfb8ae9d73775a9c963a10",
+    "content-hash": "d15075d9ffd56f0675717c7370300a57",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -2576,7 +2576,7 @@
         },
         {
             "name": "mirror-and-mountain/aeris-foundations",
-            "version": "v1.0.0-beta.8",
+            "version": "v1.0.0-beta.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mirror-and-mountain/aeris-foundations.git",
@@ -2623,10 +2623,10 @@
             "description": "Extensible Laravel foundations for the Aeris site management portal.",
             "support": {
                 "issues": "https://github.com/mirror-and-mountain/aeris-foundations/issues",
-                "source": "https://github.com/mirror-and-mountain/aeris-foundations/tree/v1.0.0-beta.8"
+                "source": "https://github.com/mirror-and-mountain/aeris-foundations/tree/v1.0.0-beta.10"
             },
             "time": "2026-12-12T15:45:17+00:00",
-            "published-time": "2026-12-12T15:45:29+00:00"
+            "published-time": "2026-12-12T17:49:22+00:00"
         },
         {
             "name": "monolog/monolog",
