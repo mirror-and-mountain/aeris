@@ -35,7 +35,7 @@ func TestWorkerLoadsSSHSettingsWithEnvironmentOverrides(t *testing.T) {
 	}
 	bin := t.TempDir()
 	for name, content := range map[string]string{
-		"go":     "#!/bin/sh\nprintf 'SSH=%s|%s\\n' \"$AERIS_SSH_BIND_ADDRESS\" \"$AERIS_SSH_PUBLIC_HOST\"\n",
+		"go":     "#!/bin/sh\nprintf 'SSH=%s|%s|%s|%s|%s\\n' \"$AERIS_SSH_BIND_ADDRESS\" \"$AERIS_SSH_PUBLIC_HOST\" \"$AERIS_SSH_FIREWALL_MODE\" \"$AERIS_SSH_PORT_START\" \"$AERIS_SSH_PORT_END\"\n",
 		"docker": "#!/bin/sh\nexit 0\n",
 		"lsof":   "#!/bin/sh\nexit 1\n",
 	} {
@@ -44,11 +44,11 @@ func TestWorkerLoadsSSHSettingsWithEnvironmentOverrides(t *testing.T) {
 		}
 	}
 	for _, spec := range []struct {
-		name, settings, bind, host, expected string
+		name, settings, bind, host, mode, start, end, expected string
 	}{
-		{"defaults", "", "", "", "127.0.0.1|localhost"},
-		{"persisted settings", "AERIS_SSH_BIND_ADDRESS=192.0.2.10\nAERIS_SSH_PUBLIC_HOST=192.0.2.10\n", "", "", "192.0.2.10|192.0.2.10"},
-		{"environment overrides", "AERIS_SSH_BIND_ADDRESS=192.0.2.10\nAERIS_SSH_PUBLIC_HOST=192.0.2.10\n", "192.0.2.20", "worker.example.com", "192.0.2.20|worker.example.com"},
+		{"defaults", "", "", "", "", "", "", "127.0.0.1|localhost|manual|49152|65535"},
+		{"persisted settings", "AERIS_SSH_BIND_ADDRESS=192.0.2.10\nAERIS_SSH_PUBLIC_HOST=192.0.2.10\nAERIS_SSH_FIREWALL_MODE=manual\nAERIS_SSH_PORT_START=52000\nAERIS_SSH_PORT_END=52999\n", "", "", "", "", "", "192.0.2.10|192.0.2.10|manual|52000|52999"},
+		{"environment overrides", "AERIS_SSH_BIND_ADDRESS=192.0.2.10\nAERIS_SSH_PUBLIC_HOST=192.0.2.10\nAERIS_SSH_FIREWALL_MODE=managed\nAERIS_SSH_PORT_START=52000\nAERIS_SSH_PORT_END=52999\n", "192.0.2.20", "worker.example.com", "manual", "53000", "53999", "192.0.2.20|worker.example.com|manual|53000|53999"},
 	} {
 		t.Run(spec.name, func(t *testing.T) {
 			if err := os.WriteFile(filepath.Join(config, ".env"), []byte("AERIS_WORKER_PATH="+worker+"\n"+spec.settings), 0600); err != nil {
@@ -56,7 +56,8 @@ func TestWorkerLoadsSSHSettingsWithEnvironmentOverrides(t *testing.T) {
 			}
 			cmd := exec.Command("sh", filepath.Join(config, "worker.sh"))
 			cmd.Env = append(append([]string{}, env...), "PATH="+bin+string(os.PathListSeparator)+os.Getenv("PATH"),
-				"AERIS_SSH_BIND_ADDRESS="+spec.bind, "AERIS_SSH_PUBLIC_HOST="+spec.host)
+				"AERIS_SSH_BIND_ADDRESS="+spec.bind, "AERIS_SSH_PUBLIC_HOST="+spec.host,
+				"AERIS_SSH_FIREWALL_MODE="+spec.mode, "AERIS_SSH_PORT_START="+spec.start, "AERIS_SSH_PORT_END="+spec.end)
 			output, err := cmd.CombinedOutput()
 			if err != nil || !strings.Contains(string(output), "SSH="+spec.expected) {
 				t.Fatalf("SSH settings were not preserved: %v\n%s", err, output)

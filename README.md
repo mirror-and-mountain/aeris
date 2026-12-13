@@ -82,3 +82,9 @@ in `.devcontainer/.env`, then restart `.devcontainer/worker.sh`. Use the Mac's
 current LAN address for both to restrict SSH to that interface. The defaults
 keep SSH unavailable. DNS-only SSH hostnames connect directly to this address;
 LAN addresses are suitable for local testing, not internet access.
+
+The local Mac worker uses `AERIS_SSH_FIREWALL_MODE=manual`; managed mode requires
+a Linux Docker host with nftables. Use `AERIS_SSH_PORT_START` and
+`AERIS_SSH_PORT_END` to restrict native listeners to an exclusively reserved
+TCP range (49152–65535 by default). Shell overrides take precedence over the
+development environment file.
