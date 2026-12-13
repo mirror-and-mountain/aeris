@@ -37,7 +37,12 @@ for the view tree, domain namespaces and deployment steps.
 ## Development
 
 Open this checkout in VS Code Dev Containers after configuring
-`.devcontainer/.env` from `.devcontainer/.env.example`. In the container:
+`.devcontainer/.env` from `.devcontainer/.env.example`.
+
+Setup uses the local Foundations checkout with the exact package version pinned
+in this starter's `composer.json`; no separate devcontainer version update is needed.
+
+In the container:
 
 ```sh
 php artisan aeris:user
@@ -71,3 +76,9 @@ dedicated physical resources: Docker Desktop and the host must have enough
 memory for the workers and running sites together. Lower the development
 budgets if necessary, or run fewer workers at once. Existing overrides in
 `.devcontainer/.env` continue to take precedence for the native worker.
+
+For native SSH testing, set `AERIS_SSH_BIND_ADDRESS` and `AERIS_SSH_PUBLIC_HOST`
+in `.devcontainer/.env`, then restart `.devcontainer/worker.sh`. Use the Mac's
+current LAN address for both to restrict SSH to that interface. The defaults
+keep SSH unavailable. DNS-only SSH hostnames connect directly to this address;
+LAN addresses are suitable for local testing, not internet access.

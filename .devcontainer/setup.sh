@@ -24,10 +24,14 @@ touch storage/devcontainer.sqlite
 
 php -r '
     $manifest = json_decode(file_get_contents("composer.json"), true, flags: JSON_THROW_ON_ERROR);
+    $version = $manifest["require"]["mirror-and-mountain/aeris-foundations"] ?? null;
+    if (! is_string($version) || ! preg_match("/\Av?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?\z/", $version)) {
+        throw new RuntimeException("Pin aeris-foundations to an exact release version before devcontainer setup.");
+    }
     $manifest["repositories"] = array_merge([[
         "type" => "path",
         "url" => "../aeris-foundations",
-        "options" => ["symlink" => true, "versions" => ["mirror-and-mountain/aeris-foundations" => "1.0.0-beta.6"]],
+        "options" => ["symlink" => true, "versions" => ["mirror-and-mountain/aeris-foundations" => $version]],
     ]], $manifest["repositories"] ?? []);
     file_put_contents("composer.devcontainer.json", json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR).PHP_EOL);
 '

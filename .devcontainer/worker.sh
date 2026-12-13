@@ -13,6 +13,8 @@ file_port=
 file_editor_port=
 file_budget_cpu=
 file_budget_memory=
+file_ssh_bind=
+file_ssh_host=
 while IFS= read -r line || [ -n "$line" ]; do
     case "$line" in
         AERIS_WORKER_PATH=*) file_worker=${line#AERIS_WORKER_PATH=} ;;
@@ -20,6 +22,8 @@ while IFS= read -r line || [ -n "$line" ]; do
         AERIS_DEV_EDITOR_PORT=*) file_editor_port=${line#AERIS_DEV_EDITOR_PORT=} ;;
         AERIS_DEV_WORKER_BUDGET_CPU_MILLIS=*) file_budget_cpu=${line#AERIS_DEV_WORKER_BUDGET_CPU_MILLIS=} ;;
         AERIS_DEV_WORKER_BUDGET_MEMORY_MB=*) file_budget_memory=${line#AERIS_DEV_WORKER_BUDGET_MEMORY_MB=} ;;
+        AERIS_SSH_BIND_ADDRESS=*) file_ssh_bind=${line#AERIS_SSH_BIND_ADDRESS=} ;;
+        AERIS_SSH_PUBLIC_HOST=*) file_ssh_host=${line#AERIS_SSH_PUBLIC_HOST=} ;;
     esac
 done < "$env_file"
 worker=${AERIS_WORKER_PATH:-$file_worker}
@@ -72,7 +76,8 @@ export AERIS_TLS_KEY="$state/credentials/worker/worker.key"
 export AERIS_TLS_CLIENT_CA="$state/credentials/worker/ca.crt"
 export AERIS_EDITOR_LISTEN="${AERIS_EDITOR_LISTEN:-127.0.0.1:$editor_port}"
 export AERIS_EDITOR_PUBLIC_URL="${AERIS_EDITOR_PUBLIC_URL:-http://localhost:$editor_port}"
-export AERIS_SSH_PUBLIC_HOST="${AERIS_SSH_PUBLIC_HOST:-localhost}"
+export AERIS_SSH_BIND_ADDRESS="${AERIS_SSH_BIND_ADDRESS:-${file_ssh_bind:-127.0.0.1}}"
+export AERIS_SSH_PUBLIC_HOST="${AERIS_SSH_PUBLIC_HOST:-${file_ssh_host:-localhost}}"
 export AERIS_EXPERIMENTAL_PUBLIC_SITE_URLS="${AERIS_EXPERIMENTAL_PUBLIC_SITE_URLS:-true}"
 unset AERIS_API_TOKEN AERIS_INSTALL_DIR
 cd "$worker"
