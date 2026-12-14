@@ -23,7 +23,6 @@ services:
       AERIS_TLS_KEY: /var/lib/aeris/credentials/worker.key
       AERIS_TLS_CLIENT_CA: /var/lib/aeris/credentials/ca.crt
       AERIS_EDITOR_LISTEN: "off"
-      AERIS_EXPERIMENTAL_PUBLIC_SITE_URLS: "true"
     volumes:
       - docker-data:/var/lib/docker
       - worker-data:/var/lib/aeris

@@ -87,7 +87,6 @@ export AERIS_SSH_PUBLIC_HOST="${AERIS_SSH_PUBLIC_HOST:-${file_ssh_host:-localhos
 export AERIS_SSH_FIREWALL_MODE="${AERIS_SSH_FIREWALL_MODE:-${file_ssh_mode:-manual}}"
 export AERIS_SSH_PORT_START="${AERIS_SSH_PORT_START:-${file_ssh_start:-49152}}"
 export AERIS_SSH_PORT_END="${AERIS_SSH_PORT_END:-${file_ssh_end:-65535}}"
-export AERIS_EXPERIMENTAL_PUBLIC_SITE_URLS="${AERIS_EXPERIMENTAL_PUBLIC_SITE_URLS:-true}"
 unset AERIS_API_TOKEN AERIS_INSTALL_DIR
 cd "$worker"
 echo "Starting the development worker on port $port; press Ctrl-C to stop it."

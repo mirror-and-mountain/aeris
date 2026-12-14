@@ -9,7 +9,7 @@ test "$cpu" -gt 0 && test "$memory" -gt 0 || {
     exit 1
 }
 mkdir -p /etc/systemd/system.conf.d
-printf '[Manager]\nDefaultEnvironment=AERIS_HOST_CPU_MILLIS=%s AERIS_HOST_MEMORY_MB=%s AERIS_SIZE_PRESETS=recommended AERIS_EXPERIMENTAL_PUBLIC_SITE_URLS=true AERIS_EDITOR_LISTEN=off\n' \
+printf '[Manager]\nDefaultEnvironment=AERIS_HOST_CPU_MILLIS=%s AERIS_HOST_MEMORY_MB=%s AERIS_SIZE_PRESETS=recommended AERIS_EDITOR_LISTEN=off\n' \
     "$cpu" "$memory" > /etc/systemd/system.conf.d/aeris-development.conf
 if [ ! -w /sys/fs/cgroup ]; then
     mount -o remount,rw /sys/fs/cgroup
