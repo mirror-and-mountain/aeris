@@ -16,7 +16,7 @@ RUN printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
     && systemctl mask getty.target console-getty.service systemd-logind.service \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists
-COPY --from=cloudflare/cloudflared:2026.12.0 /usr/local/bin/cloudflared /usr/local/bin/cloudflared
+COPY --from=cloudflare/cloudflared:2026.12.0@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254 /usr/local/bin/cloudflared /usr/local/bin/cloudflared
 COPY --from=golang:1.24-bookworm /usr/local/go /usr/local/go
 RUN ln -s /usr/local/go/bin/go /usr/local/bin/go
 COPY entrypoint.sh /usr/local/sbin/linux-install-worker-entrypoint
