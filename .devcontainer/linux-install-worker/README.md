@@ -11,6 +11,3 @@ overlay whiteouts. Existing containers must be recreated to receive the new
 containerd volume; do not recreate one containing data you need.
 Site forwarding requires `socat` from the profile image; an older container
 must have it installed before using the forwarder.
-See the [full installation-test guide](https://github.com/mirror-and-mountain/aeris-docs/blob/main/development/linux-install-worker.md)
-before using or resetting it. The prospective
-`mirror-and-mountain/aeris-docs` repository is not yet published.

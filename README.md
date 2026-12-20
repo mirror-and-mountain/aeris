@@ -7,9 +7,10 @@ for an image-only installation.
 
 ## Documentation
 
-Start at [Aeris documentation](https://github.com/mirror-and-mountain/aeris-docs),
-the [starter guide](https://github.com/mirror-and-mountain/aeris-docs/blob/main/deployment/starter.md), or the
-[devcontainer guide](https://github.com/mirror-and-mountain/aeris-docs/blob/main/development/devcontainer.md).
+Start at [Aeris documentation](https://github.com/mirror-and-mountain/aeris-docs):
+[Install Aeris](https://github.com/mirror-and-mountain/aeris-docs/blob/main/deployment/install.md),
+[Deploy a worker](https://github.com/mirror-and-mountain/aeris-docs/blob/main/deployment/workers.md) and
+[Update Aeris](https://github.com/mirror-and-mountain/aeris-docs/blob/main/deployment/update.md).
 The documentation repository has not yet been published. Until then, use a
 local sibling `aeris-docs` checkout.
 Packages and images must also be published before download-based installation.
@@ -30,9 +31,7 @@ Custom views belong under `resources/views/vendor/aeris/`.
 For a host-built Tailwind theme, import the package's
 `resources/css/app.css`, add your source paths and token overrides, and set
 `AERIS_STYLESHEET` to the compiled asset URL. The package's CSS README maps
-components to their stylesheet files. See
-[portal structure and customisation](https://github.com/mirror-and-mountain/aeris-docs/blob/main/development/portal-customization.md)
-for the view tree, domain namespaces and deployment steps.
+components to their stylesheet files.
 
 ## Development
 

@@ -11,6 +11,3 @@ After updating the profile image, run `up` to rebuild it before using site
 forwarding; the forwarder requires `socat` inside the worker.
 The image includes a pinned `cloudflared` binary for the Linux worker. Run
 `up` again to rebuild and recreate an older profile container.
-See the [full guide](https://github.com/mirror-and-mountain/aeris-docs/blob/main/development/linux-worker.md)
-before using, resetting, or renewing it. The prospective
-`mirror-and-mountain/aeris-docs` repository is not yet published.
