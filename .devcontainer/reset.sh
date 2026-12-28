@@ -50,14 +50,14 @@ for container in $(docker ps -aq --no-trunc --filter "volume=$storage"); do
 done
 docker exec "$id" php /workspaces/aeris/.devcontainer/check-full-reset.php
 if [ -e "$state/data" ]; then
-    (cd "$worker" && go run ./cmd/aeris-dev-reset --data-dir "$state/data" --compose-dir "$worker/deploy/wordpress" --check "$@")
+    (cd "$worker" && go run ./cmd/aeris-dev-reset --data-dir "$state/data" --templates-dir "$worker/deploy" --check "$@")
 fi
 
 echo "Stopping this portal devcontainer."
 docker stop "$id" >/dev/null
 
 if [ -e "$state/data" ]; then
-    (cd "$worker" && go run ./cmd/aeris-dev-reset --data-dir "$state/data" --compose-dir "$worker/deploy/wordpress" "$@")
+    (cd "$worker" && go run ./cmd/aeris-dev-reset --data-dir "$state/data" --templates-dir "$worker/deploy" "$@")
 fi
 
 hash=$(printf '%s' "$portal" | shasum -a 256 | cut -c 1-12)

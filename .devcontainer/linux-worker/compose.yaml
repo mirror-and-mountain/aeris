@@ -13,7 +13,7 @@ services:
       DOCKER_TLS_CERTDIR: ""
       HOME: /var/lib/aeris/home
       AERIS_DATA_DIR: /var/lib/aeris/worker
-      AERIS_COMPOSE_DIR: /opt/aeris/wordpress
+      AERIS_TEMPLATES_DIR: /opt/aeris/templates
       AERIS_CONTAINER_ENGINE: docker
       AERIS_HOST_CPU_MILLIS: ${AERIS_LINUX_WORKER_BUDGET_CPU_MILLIS:-3000}
       AERIS_HOST_MEMORY_MB: ${AERIS_LINUX_WORKER_BUDGET_MEMORY_MB:-5120}

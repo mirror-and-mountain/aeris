@@ -71,7 +71,7 @@ sh "$portal/.devcontainer/prepare-worker.sh" "$worker" "$state"
 mkdir -p "$state/data"
 
 export AERIS_DATA_DIR="$state/data"
-export AERIS_COMPOSE_DIR="$worker/deploy/wordpress"
+export AERIS_TEMPLATES_DIR="$worker/deploy"
 export AERIS_CONTAINER_ENGINE=docker
 export AERIS_HOST_CPU_MILLIS="${AERIS_DEV_WORKER_BUDGET_CPU_MILLIS:-${file_budget_cpu:-${AERIS_HOST_CPU_MILLIS:-5000}}}"
 export AERIS_HOST_MEMORY_MB="${AERIS_DEV_WORKER_BUDGET_MEMORY_MB:-${file_budget_memory:-${AERIS_HOST_MEMORY_MB:-5632}}}"
