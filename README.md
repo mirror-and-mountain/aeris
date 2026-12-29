@@ -45,10 +45,12 @@ In the container:
 
 ```sh
 php artisan aeris:user
-php artisan queue:work
 ```
 
-Worker bundle builds need a separate queue consumer. See the devcontainer guide
+The portal, scheduler and both queue consumers (site tasks and worker bundle
+builds) start automatically and are restarted when they exit, including after
+**Restart queue workers** in the portal. Queue output is written to
+`storage/logs/queue.log` and `storage/logs/queue-bundles.log`. See the devcontainer guide
 for source and Linux installation fixtures, resource budgets and security.
 
 For local worker changes, the devcontainer can build an installation bundle

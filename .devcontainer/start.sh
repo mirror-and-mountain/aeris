@@ -10,8 +10,8 @@ attempt=0
 while [ "$attempt" -lt 30 ]; do
     if curl --fail --silent http://127.0.0.1:8000/up >/dev/null; then
         echo "Aeris is available on forwarded port 8000."
-        echo "Run php artisan queue:work in a devcontainer terminal for site tasks and backups."
-        echo "The scheduler starts automatically with the portal for background status checks."
+        echo "The scheduler and queue workers start automatically with the portal."
+        echo "Queue output is in storage/logs/queue.log and storage/logs/queue-bundles.log."
         exit 0
     fi
     attempt=$((attempt + 1))
