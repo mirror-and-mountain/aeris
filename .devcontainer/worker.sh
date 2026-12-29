@@ -83,7 +83,12 @@ export AERIS_TLS_CLIENT_CA="$state/credentials/worker/ca.crt"
 export AERIS_EDITOR_LISTEN="${AERIS_EDITOR_LISTEN:-127.0.0.1:$editor_port}"
 export AERIS_EDITOR_PUBLIC_URL="${AERIS_EDITOR_PUBLIC_URL:-http://localhost:$editor_port}"
 export AERIS_SSH_BIND_ADDRESS="${AERIS_SSH_BIND_ADDRESS:-${file_ssh_bind:-127.0.0.1}}"
-export AERIS_SSH_PUBLIC_HOST="${AERIS_SSH_PUBLIC_HOST:-${file_ssh_host:-localhost}}"
+export AERIS_SSH_PUBLIC_HOST="${AERIS_SSH_PUBLIC_HOST:-${file_ssh_host:-127.0.0.1}}"
+# Loopback SSH is reachable from this Mac only; ssh.<site> records resolve to it.
+case "$AERIS_SSH_BIND_ADDRESS" in
+    127.0.0.1|::1) export AERIS_SSH_LOCAL_ONLY=1 ;;
+    *) export AERIS_SSH_LOCAL_ONLY=0 ;;
+esac
 export AERIS_SSH_FIREWALL_MODE="${AERIS_SSH_FIREWALL_MODE:-${file_ssh_mode:-manual}}"
 export AERIS_SSH_PORT_START="${AERIS_SSH_PORT_START:-${file_ssh_start:-49152}}"
 export AERIS_SSH_PORT_END="${AERIS_SSH_PORT_END:-${file_ssh_end:-65535}}"

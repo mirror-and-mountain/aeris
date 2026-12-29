@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "506a9e37a1e066916000ceb7fe5afe20",
+    "content-hash": "33c616390c4186009878dc0d2cd3a580",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -2647,16 +2647,16 @@
         },
         {
             "name": "mirror-and-mountain/aeris-foundations",
-            "version": "v1.0.0-beta.1",
+            "version": "v1.0.0-beta.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mirror-and-mountain/aeris-foundations.git",
-                "reference": "2b519baa2ded24f4fbe5994f130a68edf3d1f131"
+                "reference": "55aca6814f3becc12f24ae1dc270f753e55d1004"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mirror-and-mountain/aeris-foundations/zipball/2b519baa2ded24f4fbe5994f130a68edf3d1f131",
-                "reference": "2b519baa2ded24f4fbe5994f130a68edf3d1f131",
+                "url": "https://api.github.com/repos/mirror-and-mountain/aeris-foundations/zipball/55aca6814f3becc12f24ae1dc270f753e55d1004",
+                "reference": "55aca6814f3becc12f24ae1dc270f753e55d1004",
                 "shasum": ""
             },
             "require": {
@@ -2695,9 +2695,10 @@
             "description": "Extensible Laravel foundations for the Aeris site management portal.",
             "support": {
                 "issues": "https://github.com/mirror-and-mountain/aeris-foundations/issues",
-                "source": "https://github.com/mirror-and-mountain/aeris-foundations/tree/v1.0.0-beta.1"
+                "source": "https://github.com/mirror-and-mountain/aeris-foundations/tree/v1.0.0-beta.2"
             },
-            "time": "2026-12-29T11:41:17+00:00"
+            "time": "2026-12-29T15:56:58+00:00",
+            "published-time": "2026-12-29T15:57:06+00:00"
         },
         {
             "name": "monolog/monolog",

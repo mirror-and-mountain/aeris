@@ -78,11 +78,12 @@ memory for the workers and running sites together. Lower the development
 budgets if necessary, or run fewer workers at once. Existing overrides in
 `.devcontainer/.env` continue to take precedence for the native worker.
 
-For native SSH testing, set `AERIS_SSH_BIND_ADDRESS` and `AERIS_SSH_PUBLIC_HOST`
-in `.devcontainer/.env`, then restart `.devcontainer/worker.sh`. Use the Mac's
-current LAN address for both to restrict SSH to that interface. The defaults
-keep SSH unavailable. DNS-only SSH hostnames connect directly to this address;
-LAN addresses are suitable for local testing, not internet access.
+Native SSH works locally without extra configuration. `.devcontainer/worker.sh`
+binds SSH listeners to `127.0.0.1` and enables `AERIS_SSH_LOCAL_ONLY`, so the
+DNS-only `ssh.<site>` record points at `127.0.0.1` and connects from this Mac
+only, regardless of LAN address changes. To test from other devices, set
+`AERIS_SSH_BIND_ADDRESS` and `AERIS_SSH_PUBLIC_HOST` in `.devcontainer/.env` to
+the Mac's current LAN address, then restart `.devcontainer/worker.sh`.
 
 The local Mac worker uses `AERIS_SSH_FIREWALL_MODE=manual`; managed mode requires
 a Linux Docker host with nftables. Use `AERIS_SSH_PORT_START` and
